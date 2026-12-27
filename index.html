@@ -19,7 +19,7 @@ a{color:var(--accent)}
   <div style="max-width:980px;margin:0 auto;padding:32px 16px 8px">
     <p style="margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600">Government of Maharashtra · Economy tracker</p>
     <h1 style="margin:0 0 10px;font-size:clamp(26px,5vw,40px);line-height:1.15">The road to a $1 trillion Maharashtra</h1>
-    <p style="margin:0 0 22px;color:var(--muted);max-width:680px">Every major announcement, policy, cabinet decision, investment pledge and project the state has tied to its $1 trillion goal, in one searchable timeline. Last updated 26 Dec 2026.</p>
+    <p style="margin:0 0 22px;color:var(--muted);max-width:680px">Every major announcement, policy, cabinet decision, investment pledge and project the state has tied to its $1 trillion goal, in one searchable timeline. Last updated 27 Dec 2026.</p>
     <div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px">
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:8px">
         <strong style="font-size:15px">Progress toward $1 trillion</strong>
@@ -35,12 +35,21 @@ a{color:var(--accent)}
         <div style="padding:12px;border-radius:12px;background:var(--accent-soft)"><div style="font-size:12px;color:var(--muted)">Gap to close (official)</div><div style="font-size:22px;font-weight:700" id="hero-gap">~$451 bn</div></div>
         <div style="padding:12px;border-radius:12px;background:var(--blue-soft)"><div style="font-size:12px;color:var(--muted)">Nominal GSDP 2025-26 (AE)</div><div style="font-size:22px;font-weight:700">₹51.01 lakh cr</div></div>
         <div style="padding:12px;border-radius:12px;background:var(--ok-soft)"><div style="font-size:12px;color:var(--muted)">Real growth 2025-26</div><div style="font-size:22px;font-weight:700">7.9%</div></div>
-        <div style="padding:12px;border-radius:12px;background:var(--violet-soft)"><div style="font-size:12px;color:var(--muted)">$1 tn at current pace*</div><div style="font-size:22px;font-weight:700" id="hero-yr">~2032-33</div></div>
+        <div style="padding:12px;border-radius:12px;background:var(--violet-soft)"><div style="font-size:12px;color:var(--muted)">$1 tn at current pace*</div><div style="font-size:22px;font-weight:700" id="hero-yr">~2032-33</div><a href="#projection" style="font-size:12px">See the projection</a></div>
       </div>
       <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">Official figures: Economic Survey of Maharashtra 2025-26, Directorate of Economics and Statistics. *My projection, assuming GSDP keeps growing at 2025-26's nominal pace of 10.4% a year and the rupee stays at today's rate.</p>
     </div>
   </div>
 </header>
+<style>
+.toc{max-width:980px;margin:0 auto;padding:14px 16px 0}
+.toc nav{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
+.toc a{text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:5px 11px;border-radius:99px}
+.toc a:hover{border-color:var(--accent);color:var(--accent)}
+</style>
+<div class="toc"><nav aria-label="Sections">
+  <a href="#fx">Moving target</a><a href="#projection">Projection</a><a href="#global">Global comparison</a><a href="#claims">Claims vs official</a><a href="#target">Target dates</a><a href="#tracker">Tracker</a><a href="#ledger">Promise ledger</a><a href="#research">Data, methods &amp; citation</a>
+</nav></div>
 
 <style>
 .sec{max-width:980px;margin:0 auto;padding:28px 16px 0}
@@ -101,6 +110,136 @@ a{color:var(--accent)}
       </table>
       <p class="fx-s">Source: RBI reference rate, via the <a href="https://www.msei.in/markets/Currency/Historical-Data/RBIReferenceRateArchives.aspx">MSE archive</a>. Updated each working day.</p>
     </details>
+  </div>
+</section>
+
+<style>
+.pj{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.pj-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 20px;margin-bottom:12px}
+.pj-ctl label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.pj-ctl label b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pj-ctl input[type=range]{width:100%;accent-color:var(--accent)}
+.pj-pre{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pj-pre button{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 9px;border-radius:99px;cursor:pointer}
+.pj-pre button:hover{border-color:var(--accent)}
+.pj-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:6px 0 14px}
+.pj-out>div{padding:12px;border-radius:12px;background:var(--gray-soft)}
+.pj-out .k{font-size:12px;color:var(--muted)}.pj-out .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.pj-chart{width:100%;height:auto;display:block;overflow:visible}
+.pj-chart .gd{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.pj-chart .ax{fill:var(--muted);font-size:11px;font-family:inherit;font-variant-numeric:tabular-nums}
+.pj-chart .goal{stroke:var(--ink);stroke-width:1.5;opacity:.55}
+.pj-chart .band{fill:var(--violet-soft);opacity:.8}
+.pj-chart .sc{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.pj-chart .nd{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:5 5}
+.pj-chart .pt{fill:var(--card);stroke:var(--accent);stroke-width:1.75}
+.pj-chart .hit{fill:transparent;cursor:crosshair}
+.pj-chart .x{fill:var(--accent);stroke:var(--card);stroke-width:2}
+.pj-chart .lbl{fill:var(--ink);font-size:12.5px;font-weight:700;font-family:inherit}
+.pj-chart .lbs{fill:var(--muted);font-size:11.5px;font-family:inherit}
+.pj-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.pj-leg i{display:inline-block;width:18px;height:0;border-top:2.5px solid var(--accent);vertical-align:middle;margin-right:6px}
+.pj-leg i.nd{border-top:2px dashed var(--muted)}
+.pj-leg i.bd{height:10px;border:0;background:var(--violet-soft)}
+.pj-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:6px 8px;border-radius:8px;white-space:nowrap;display:none;transform:translate(-50%,-115%)}
+.pj table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+.pj th,.pj td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.pj th:first-child,.pj td:first-child{text-align:left}
+.pj details summary{cursor:pointer;font-size:13.5px;color:var(--accent);margin-top:10px}
+</style>
+<section class="sec" id="projection">
+  <h2>When does Maharashtra reach $1 trillion?</h2>
+  <p class="lede">A projection from the official 2025-26 GSDP. It starts at today's RBI rate and the 2025-26 nominal growth rate. Move the sliders to test other paths.</p>
+  <div class="pj">
+    <div class="pj-ctl">
+      <div>
+        <label for="pj-g">Nominal GSDP growth a year: <b id="pj-gv">10.4%</b></label>
+        <input id="pj-g" type="range" min="4" max="25" step="0.05" value="10.35">
+        <div class="pj-pre" aria-label="Growth presets">
+          <button data-g="10.35">2025-26 pace, 10.4%</button>
+          <button data-g="11.67">3-year average, 11.7%</button>
+          <button data-g="17">MITRA goal, 17%</button>
+        </div>
+      </div>
+      <div>
+        <label for="pj-d">Rupee change a year against the dollar: <b id="pj-dv">0% (today's rate held)</b></label>
+        <input id="pj-d" type="range" min="-2" max="6" step="0.1" value="0">
+        <div class="pj-pre" aria-label="Rupee presets">
+          <button data-d="0">Hold today's rate</button>
+          <button data-d="2">Weakens 2% a year</button>
+          <button data-d="3.5">Weakens 3.5% a year</button>
+        </div>
+      </div>
+    </div>
+    <div class="pj-out">
+      <div><div class="k">$1 tn reached in</div><div class="v" id="pj-yr">2032-33</div></div>
+      <div><div class="k">Years from 2025-26</div><div class="v" id="pj-n">7</div></div>
+      <div><div class="k">Growth needed for 2029-30 (Budget)</div><div class="v" id="pj-need30">16.1%</div></div>
+      <div><div class="k">Growth needed for 2028-29</div><div class="v" id="pj-need29">22.1%</div></div>
+    </div>
+    <div class="pj-leg"><span><i></i>Projected GSDP in US dollars</span><span><i class="nd"></i>Path to $1 tn by 2029-30, the Budget's target</span><span><i class="bd"></i>Target years the government has named, 2028-29 to 2030-31</span></div>
+    <div style="position:relative">
+      <svg class="pj-chart" id="pj-svg" viewBox="0 0 680 300" role="img" aria-label="Projected Maharashtra GSDP in US dollars against the 1 trillion dollar goal"></svg>
+      <div class="pj-tip" id="pj-tip"></div>
+    </div>
+    <p class="fx-s" id="pj-note" style="margin:6px 0 0"></p>
+    <details>
+      <summary>Projection table</summary>
+      <div class="tw"><table id="pj-table"><thead><tr><th>Fiscal year</th><th>GSDP (₹ lakh cr)</th><th>USD/INR</th><th>GSDP ($ bn)</th><th>Share of $1 tn</th></tr></thead><tbody></tbody></table></div>
+    </details>
+    <p class="fx-s" style="margin-top:10px">This is my projection, not an official forecast. GSDP(t) = ₹51.01 lakh cr × (1 + g)<sup>t</sup> and rate(t) = today's RBI rate × (1 + d)<sup>t</sup>, with t in years after 2025-26. The year shown is the first fiscal year whose GSDP is at or above $1 trillion. The default growth rate is 2025-26's nominal growth over 2024-25, from the Economic Survey.</p>
+  </div>
+</section>
+
+<style>
+.gl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.gl h3{margin:0 0 8px;font-size:16px}
+.gl table{width:100%;border-collapse:collapse;font-size:13.5px}
+.gl th,.gl td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.gl th{font-size:12px;color:var(--muted);font-weight:600}
+.gl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gl tr.mh td{background:var(--accent-soft);font-weight:600}
+.gb{width:100%;height:auto;display:block}
+.gb .bar{fill:var(--blue)}
+.gb .bar.mh{fill:var(--accent)}
+.gb .nm{fill:var(--ink);font-size:12.5px;font-family:inherit}
+.gb .vl{fill:var(--muted);font-size:12px;font-family:inherit;font-variant-numeric:tabular-nums}
+.gb .gd{stroke:var(--line);stroke-width:1}
+</style>
+<section class="sec" id="global">
+  <h2>How other economies crossed $1 trillion</h2>
+  <p class="lede">The year each economy's GDP first passed $1 trillion in current US dollars, and how long that took from independence or the founding of the present state, where that comparison makes sense.</p>
+  <div class="gl">
+    <h3>Years from founding to $1 trillion</h3>
+    <svg class="gb" id="gl-svg" viewBox="0 0 680 330" role="img" aria-label="Years from independence or founding to a 1 trillion dollar economy"></svg>
+    <p class="fx-s" style="margin:6px 0 0">Maharashtra is counted from its formation on 1 May 1960, and its bar uses the projection above, so it moves with the sliders. India took 60 years from 1947. China took 49 years from 1949.</p>
+  </div>
+  <div class="gl">
+    <h3>First year above $1 trillion</h3>
+    <div class="tw"><table id="gl-table">
+      <thead><tr><th>Economy</th><th class="num">Year</th><th class="num">GDP that year ($ bn)</th><th>Counted from</th><th class="num">Years</th></tr></thead>
+      <tbody>
+        <tr><td>United States</td><td class="num">1969</td><td class="num">1,017</td><td>Independence, 1776</td><td class="num">193</td></tr>
+        <tr><td>Japan</td><td class="num">1978</td><td class="num">1,057</td><td>Not comparable</td><td class="num">—</td></tr>
+        <tr><td>Germany</td><td class="num">1986</td><td class="num">1,050</td><td>Federal Republic founded, 1949</td><td class="num">37</td></tr>
+        <tr><td>France</td><td class="num">1988</td><td class="num">1,011</td><td>Not comparable</td><td class="num">—</td></tr>
+        <tr><td>United Kingdom</td><td class="num">1990</td><td class="num">1,093</td><td>Not comparable</td><td class="num">—</td></tr>
+        <tr><td>China</td><td class="num">1998</td><td class="num">1,037</td><td>People's Republic founded, 1949</td><td class="num">49</td></tr>
+        <tr><td>Brazil</td><td class="num">2006</td><td class="num">1,108</td><td>Independence, 1822</td><td class="num">184</td></tr>
+        <tr><td>South Korea</td><td class="num">2006</td><td class="num">1,095</td><td>Republic founded, 1948</td><td class="num">58</td></tr>
+        <tr><td>India</td><td class="num">2007</td><td class="num">1,217</td><td>Independence, 1947</td><td class="num">60</td></tr>
+        <tr><td>Indonesia</td><td class="num">2017</td><td class="num">1,016</td><td>Independence proclaimed, 1945</td><td class="num">72</td></tr>
+        <tr><td>Saudi Arabia</td><td class="num">2022</td><td class="num">1,239</td><td>Kingdom unified, 1932</td><td class="num">90</td></tr>
+        <tr><td>Türkiye</td><td class="num">2023</td><td class="num">1,141</td><td>Republic founded, 1923</td><td class="num">100</td></tr>
+        <tr class="mh"><td>Maharashtra (projected)</td><td class="num" id="gl-mh-yr">2032-33</td><td class="num">—</td><td>State formed, 1960</td><td class="num" id="gl-mh-n">72</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="fx-s" style="margin:10px 0 0;padding-left:18px">
+      <li>Source: World Bank, GDP (current US$), series NY.GDP.MKTP.CD, read through <a href="https://fred.stlouisfed.org/data/MKTGDPCNA646NWDB">FRED</a> (Federal Reserve Bank of St. Louis), Dec 2026. The IMF series can differ by a year, for example it puts the UK at 1989.</li>
+      <li>South Korea fell back below $1 trillion in 2008 and 2009, after the won fell. Germany's year uses the World Bank's series for Germany, not West Germany alone.</li>
+      <li>$1 trillion in 1969 was worth far more than $1 trillion today, so early crossings were bigger feats than the same number now. The threshold is not adjusted for inflation or purchasing power.</li>
+      <li>Maharashtra is a state inside a country, so this comparison is a reference point, not a like-for-like ranking. Its year is a fiscal year (April to March); the others are calendar years.</li>
+    </ul>
   </div>
 </section>
 
@@ -576,6 +715,78 @@ a{color:var(--accent)}
 </section>
 
 <style>
+.rs{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;font-size:14px}
+.rs h3{margin:0 0 8px;font-size:16px}
+.rs pre{white-space:pre-wrap;word-break:break-word;background:var(--gray-soft);padding:10px 12px;border-radius:10px;font-size:12.5px;margin:6px 0}
+.rs button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:10px;cursor:pointer}
+.rs button:hover{border-color:var(--accent);color:var(--accent)}
+.dl{display:flex;gap:8px;flex-wrap:wrap}
+.rs dl{margin:0}.rs dt{font-weight:600;margin-top:8px}.rs dd{margin:2px 0 0;color:var(--muted)}
+.rs ul{margin:4px 0 0;padding-left:18px}.rs li{margin-bottom:4px}
+@media print{.toc,.controls,.lg-controls,.pj-ctl,.dl,.rs button,details summary{display:none}details{display:block}details>*{display:block}.sec,.notes{break-inside:avoid-page}body{background:#fff;color:#000}}
+</style>
+<section class="sec" id="research">
+  <h2>Data, methods and citation</h2>
+  <p class="lede">For researchers, students and journalists who want to check, reuse or cite these figures.</p>
+
+  <div class="rs">
+    <h3>Download the data</h3>
+    <p style="margin:0 0 10px;color:var(--muted)">Each file is a CSV built from the tables on this page as it stands now, so it includes the latest exchange rate.</p>
+    <div class="dl">
+      <button data-csv="gsdp">Official GSDP series</button>
+      <button data-csv="fx">USD/INR history</button>
+      <button data-csv="proj">Projection</button>
+      <button data-csv="global">Global $1 tn crossings</button>
+      <button data-csv="claims">Claims log</button>
+      <button data-csv="tracker">Tracker entries</button>
+      <button data-csv="ledger">Policy promise ledger</button>
+    </div>
+  </div>
+
+  <div class="rs">
+    <h3>How to cite this page</h3>
+    <pre id="cite-apa"></pre>
+    <pre id="cite-bib"></pre>
+    <div class="dl"><button data-copy="cite-apa">Copy citation</button><button data-copy="cite-bib">Copy BibTeX</button></div>
+    <p style="margin:10px 0 0;color:var(--muted)">Each change to this page is a dated commit in its <a href="https://github.com/aishardulsm/maharashtra-trillion-tracker/commits/main">GitHub history</a>, so a citation can point to the exact version used.</p>
+  </div>
+
+  <div class="rs">
+    <h3>Methods and definitions</h3>
+    <dl>
+      <dt>GSDP</dt><dd>Gross State Domestic Product at current prices, from the Directorate of Economics and Statistics, Government of Maharashtra, as published in the Economic Survey of Maharashtra 2025-26. Base year 2011-12. The 2025-26 figure is an advance estimate and will be revised.</dd>
+      <dt>Exchange rate</dt><dd>RBI reference rate for USD/INR on the latest working day shown. Dollar figures divide rupee GSDP by that one rate. A year-average rate would give a different dollar figure.</dd>
+      <dt>Nominal growth</dt><dd>Year-on-year change in GSDP at current prices, calculated from the Economic Survey figures.</dd>
+      <dt>Projection</dt><dd>Compound growth from 2025-26 at a constant nominal rate g, converted at a rate that changes by d a year. Growth needed for a target year T is (1,000 ÷ GSDP in $ bn)<sup>1/T</sup> × (1 + d) − 1.</dd>
+      <dt>Claims</dt><dd>Statements by the Chief Minister, ministers or official bodies on the economy's size, growth or target year, each with its date and the official figure it can be checked against.</dd>
+      <dt>Progress marks</dt><dd>Done, in progress, delayed or no public update, based on government resolutions, official releases and news reports, searched in that order. "No public update" means none was found, not that nothing happened.</dd>
+      <dt>Investment MoUs</dt><dd>Memoranda signed with companies. They are pledges, not investment made.</dd>
+    </dl>
+  </div>
+
+  <div class="rs">
+    <h3>Known limits</h3>
+    <ul>
+      <li>Advance and revised estimates of GSDP change, sometimes by several per cent. The page shows the estimate type next to each year.</li>
+      <li>State GSDP and national GDP use similar methods but are compiled by different bodies, so comparisons with countries are indicative.</li>
+      <li>Nominal dollar thresholds ignore inflation and purchasing power.</li>
+      <li>Some government resolutions do not show up in web search, so a few progress marks may lag.</li>
+    </ul>
+  </div>
+
+  <div class="rs">
+    <h3>Change log</h3>
+    <ul>
+      <li>27 Dec 2026: added the projection, the global comparison, data downloads, citation and methods.</li>
+      <li>27 Dec 2026: progress bar switched to official GSDP; claims vs official numbers section added.</li>
+      <li>26 Dec 2026: IIS Policy promise ledger and progress marks added; USD/INR moving target added.</li>
+      <li>26 Dec 2026: first version, with 22 tracked steps.</li>
+    </ul>
+    <p style="margin:8px 0 0;color:var(--muted)">From 28 Dec 2026 the exchange rate updates every working day and new claims are checked every Monday.</p>
+  </div>
+</section>
+
+<style>
 .notes{max-width:980px;margin:0 auto;padding:28px 16px 48px;font-size:13.5px;color:var(--muted)}
 .notes h2{font-size:16px;color:var(--ink);margin:0 0 8px}
 .notes ul{margin:0;padding-left:18px}
@@ -644,6 +855,7 @@ a{color:var(--accent)}
       var yrs=Math.log(tgt/G)/Math.log(1+gr), fy=2025+Math.ceil(yrs);
       set('hero-yr','~'+fy+'-'+String(fy+1).slice(2));
       set('cv-usd','$'+Math.round(usd)+' bn'); set('cv-gap','$'+Math.round(660-usd)+' bn');
+      window.__mh={G:G,gr:gr,rate:rate,date:rows[rows.length-1].d};
     }
   }catch(err){}
 })();
@@ -685,6 +897,148 @@ a{color:var(--accent)}
   }
   q.addEventListener('input',f); s.addEventListener('change',f); d.addEventListener('change',f); st.addEventListener('change',f);
 })();
+</script>
+<script>
+(function(){
+  var M=window.__mh||{G:5100597,gr:0.1035,rate:92.8311,date:''};
+  var usd0=M.G*1e7/M.rate/1e9;
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function fy(t){var y=2025+t;return y+'-'+String(y+1).slice(2);}
+  function fmt(n,d){return n.toLocaleString('en-IN',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+  function el(id){return document.getElementById(id);}
+  function pc(x){return (Math.round(x*1000)/10).toFixed(1);}
+  var gIn=el('pj-g'),dIn=el('pj-d'),svg=el('pj-svg'),tip=el('pj-tip');
+  if(!gIn||!svg)return;
+  gIn.value=(M.gr*100).toFixed(2);
+  var GL=[['Germany',37],['China',49],['South Korea',58],['India',60],['Indonesia',72],['Saudi Arabia',90],['Türkiye',100],['Brazil',184],['United States',193]];
+  function need(T,d){return Math.pow(1000/usd0,1/T)*(1+d)-1;}
+  function draw(){
+    var g=+gIn.value/100,d=+dIn.value/100;
+    el('pj-gv').textContent=pc(g)+'%';
+    el('pj-dv').textContent=d===0?"0% (today's rate held)":(d>0?'weakens '+pc(d)+'%':'strengthens '+pc(Math.abs(d))+'%');
+    var f=(1+g)/(1+d),cross=-1,N=25,pts=[];
+    for(var t=0;t<=25;t++){var u=usd0*Math.pow(f,t);pts.push({t:t,u:u,rs:M.G*Math.pow(1+g,t)/1e5,r:M.rate*Math.pow(1+d,t)});if(cross<0&&u>=1000)cross=t;}
+    N=cross<0?15:Math.min(25,Math.max(cross+2,6));
+    pts=pts.slice(0,N+1);
+    el('pj-yr').textContent=cross<0?'Not by 2050':fy(cross);
+    el('pj-n').textContent=cross<0?'25+':String(cross);
+    el('pj-need30').textContent=pc(need(4,d))+'%';
+    el('pj-need29').textContent=pc(need(3,d))+'%';
+    el('pj-note').textContent=cross<0
+      ?'At '+pc(g)+'% growth and this rupee path, GSDP does not reach $1 trillion within 25 years.'
+      :'At '+pc(g)+'% nominal growth, starting from ₹'+M.rate.toFixed(2)+' to the dollar'+(M.date?' ('+M.date+')':'')+(d===0?' and holding it there':', with the rupee '+(d>0?'weakening ':'strengthening ')+pc(Math.abs(d))+'% a year')+', GSDP passes $1 trillion in '+fy(cross)+'.';
+    // chart
+    var W=680,H=300,L=52,R=28,T=20,B=36,iw=W-L-R,ih=H-T-B;
+    var mx=Math.max(1100,pts[pts.length-1].u*1.05),top=Math.ceil(mx/250)*250,gs=top>2000?500:250;
+    function X(t){return L+t*iw/N} function Y(v){return T+(top-v)/top*ih}
+    var s='';
+    s+='<rect class="band" x="'+X(3).toFixed(1)+'" y="'+T+'" width="'+(X(Math.min(5,N))-X(3)).toFixed(1)+'" height="'+ih+'"/><text class="lbs" x="'+((X(3)+X(Math.min(5,N)))/2).toFixed(1)+'" y="'+(T+14)+'" text-anchor="middle">Target years</text>';
+    for(var v=0;v<=top;v+=gs){var y=Y(v).toFixed(1);s+='<line class="gd" x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'"/><text class="ax" x="'+(L-8)+'" y="'+(+y+3.5)+'" text-anchor="end">$'+fmt(v)+'</text>';}
+    s+='<text class="ax" x="'+(L-8)+'" y="'+(T-8)+'" text-anchor="end">$ bn</text>';
+    var gy=Y(1000).toFixed(1);
+    s+='<line class="goal" x1="'+L+'" y1="'+gy+'" x2="'+(W-R)+'" y2="'+gy+'"/><text class="lbs" x="'+(L+6)+'" y="'+(+gy-6)+'">$1 trillion goal</text>';
+    var step=N>14?3:(N>8?2:1);
+    for(var t=0;t<=N;t++){if((N-t)%step===0)s+='<text class="ax" x="'+X(t).toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle">'+fy(t)+'</text>';}
+    var nd='';for(var t=0;t<=4&&t<=N;t++){nd+=(t?' L':'M')+X(t).toFixed(1)+','+Y(usd0*Math.pow(1000/usd0,t/4)).toFixed(1);}
+    s+='<path class="nd" d="'+nd+'"/>';
+    var dd='';pts.forEach(function(p,i){dd+=(i?' L':'M')+X(p.t).toFixed(1)+','+Y(p.u).toFixed(1);});
+    s+='<path class="sc" d="'+dd+'"/>';
+    pts.forEach(function(p){if(p.t!==cross)s+='<circle class="pt" cx="'+X(p.t).toFixed(1)+'" cy="'+Y(p.u).toFixed(1)+'" r="3.5"/>';});
+    if(cross>=0){var cx=X(cross),cy=Y(pts[cross].u),anchor='end',ox=-10;
+      s+='<circle class="x" cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="6"/><text class="lbl" x="'+(cx+ox).toFixed(1)+'" y="'+(cy-12).toFixed(1)+'" text-anchor="'+anchor+'">'+fy(cross)+': $'+fmt(Math.round(pts[cross].u))+' bn</text>';}
+    s+='<text class="lbs" x="'+(X(0)+8).toFixed(1)+'" y="'+(Y(usd0)+16).toFixed(1)+'">Now: $'+Math.round(usd0)+' bn</text>';
+    pts.forEach(function(p){s+='<rect class="hit" data-t="'+p.t+'" x="'+(X(p.t)-iw/N/2).toFixed(1)+'" y="'+T+'" width="'+(iw/N).toFixed(1)+'" height="'+ih+'"/>';});
+    svg.innerHTML=s;
+    [].forEach.call(svg.querySelectorAll('.hit'),function(h){
+      h.addEventListener('mouseenter',function(){var p=pts[+h.dataset.t],r=svg.getBoundingClientRect(),k=r.width/W;
+        tip.innerHTML='<b>'+fy(p.t)+'</b> · $'+fmt(Math.round(p.u))+' bn<br>₹'+fmt(p.rs,2)+' lakh cr at ₹'+p.r.toFixed(2)+'/$';
+        tip.style.left=(X(p.t)*k)+'px';tip.style.top=(Y(p.u)*k)+'px';tip.style.display='block';});
+      h.addEventListener('mouseleave',function(){tip.style.display='none';});
+    });
+    var tb=el('pj-table').tBodies[0],rows='';
+    pts.forEach(function(p){rows+='<tr><td>'+fy(p.t)+(p.t===0?' (AE)':'')+'</td><td>'+fmt(p.rs,2)+'</td><td>'+p.r.toFixed(2)+'</td><td>'+fmt(Math.round(p.u))+'</td><td>'+Math.round(p.u/10)+'%</td></tr>';});
+    tb.innerHTML=rows;
+    // global
+    var mhN=cross<0?null:(2025+cross-1960);
+    if(el('gl-mh-yr')){el('gl-mh-yr').textContent=cross<0?'—':fy(cross);el('gl-mh-n').textContent=mhN===null?'—':String(mhN);}
+    drawGlobal(mhN,cross<0?'':fy(cross));
+  }
+  function drawGlobal(mhN,mhYr){
+    var g2=el('gl-svg');if(!g2)return;
+    var list=GL.map(function(x){return {n:x[0],v:x[1]}});
+    if(mhN!==null)list.push({n:'Maharashtra (projected)',v:mhN,mh:true});
+    list.sort(function(a,b){return a.v-b.v||(a.mh?1:-1)});
+    var W=680,L=170,R=60,T=10,rh=30,H=T+list.length*rh+26,mx=200,iw=W-L-R;
+    g2.setAttribute('viewBox','0 0 '+W+' '+H);
+    var s='';
+    [0,50,100,150,200].forEach(function(v){var x=L+v/mx*iw;s+='<line class="gd" x1="'+x+'" y1="'+T+'" x2="'+x+'" y2="'+(H-22)+'"/><text class="vl" x="'+x+'" y="'+(H-6)+'" text-anchor="middle">'+v+' yrs</text>';});
+    list.forEach(function(d,i){var y=T+i*rh+6,w=Math.max(4,d.v/mx*iw);
+      s+='<text class="nm" x="'+(L-10)+'" y="'+(y+13)+'" text-anchor="end"'+(d.mh?' style="font-weight:700"':'')+'>'+d.n+'</text>';
+      s+='<rect class="bar'+(d.mh?' mh':'')+'" x="'+L+'" y="'+y+'" width="'+w.toFixed(1)+'" height="18" rx="4"><title>'+d.n+': '+d.v+' years'+(d.mh?' ('+mhYr+')':'')+'</title></rect>';
+      s+='<text class="vl" x="'+(L+w+6).toFixed(1)+'" y="'+(y+13)+'">'+d.v+'</text>';});
+    g2.innerHTML=s;
+  }
+  gIn.addEventListener('input',draw);dIn.addEventListener('input',draw);
+  [].forEach.call(document.querySelectorAll('.pj-pre button'),function(b){b.addEventListener('click',function(){
+    if(b.dataset.g)gIn.value=b.dataset.g; if(b.dataset.d!==undefined)dIn.value=b.dataset.d; draw();});});
+  draw();
+
+  // CSV downloads
+  function q(v){v=String(v==null?'':v).replace(/\s+/g,' ').trim();if(/^-?\d{1,3}(,\d{2,3})+(\.\d+)?$/.test(v))v=v.replace(/,/g,'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+  function tableRows(tbl){return [].map.call(tbl.querySelectorAll('tr'),function(tr){return [].map.call(tr.children,function(c){return c.textContent});});}
+  var inClaude=!!(window.claude&&typeof window.claude.use==='function'),dlNs=null,dlReady=null;
+  if(inClaude){dlReady=window.claude.use('downloads').then(function(n){dlNs=n;return n;},function(){return null;});}
+  function save(name,rows,btn){
+    var csv='\ufeff'+rows.map(function(r){return r.map(q).join(',')}).join('\r\n'),fn='maharashtra-trillion-'+name+'.csv',lbl=btn.textContent;
+    function flash(t){btn.textContent=t;setTimeout(function(){btn.textContent=lbl},2500);}
+    if(inClaude){
+      var go=function(n){if(!n){flash('Download not available in this view');return;}
+        n.save({filename:fn,data:csv}).catch(function(e){if(e&&e.code!=='declined')flash('Download not available in this view');});};
+      if(dlNs)go(dlNs);else dlReady.then(go);
+      return;
+    }
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    a.download=fn;document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+  }
+  var cvT=document.querySelectorAll('#claims table');
+  var SRC={
+    gsdp:function(){return tableRows(cvT[0]);},
+    claims:function(){return tableRows(cvT[1]);},
+    fx:function(){return tableRows(el('fx-hist').closest('table'));},
+    proj:function(){return tableRows(el('pj-table'));},
+    global:function(){return tableRows(el('gl-table'));},
+    tracker:function(){var r=[['Date','Type','Status','Title','Summary','Sources']];
+      [].forEach.call(document.querySelectorAll('#items .item'),function(a){
+        r.push([a.dataset.date,(a.querySelector('.tag')||{}).textContent,(a.querySelector('.status')||{}).textContent,a.querySelector('h3').textContent,(a.querySelector('p')||{}).textContent,[].map.call(a.querySelectorAll('.src a'),function(x){return x.href}).join(' ')]);});
+      return r;},
+    ledger:function(){var lab={done:'Done',prog:'In progress',late:'Delayed'},r=[['Commitment','Sector','Progress','Deadline, area and policy reference','Evidence','Evidence source']];
+      [].forEach.call(document.querySelectorAll('#lg .lr'),function(x){var ev=x.querySelector('.ev'),mt=x.querySelector('.mt').cloneNode(true),st=mt.querySelector('.st');if(st)st.remove();
+        var evt='';if(ev){var c=ev.cloneNode(true),aa=c.querySelector('a');if(aa)aa.remove();evt=c.textContent;}
+        r.push([x.querySelector('h3').textContent,x.querySelector('.tg').textContent,lab[x.dataset.st]||'No public update found',mt.textContent,evt,ev&&ev.querySelector('a')?ev.querySelector('a').href:'']);});
+      return r;}
+  };
+  [].forEach.call(document.querySelectorAll('[data-csv]'),function(b){b.addEventListener('click',function(){try{save(b.dataset.csv,SRC[b.dataset.csv](),b);}catch(e){b.textContent='Download failed';}});});
+
+  // citation
+  var PAGES='https://aishardulsm.github.io/maharashtra-trillion-tracker/';
+  var url=/github\.io$/.test(location.hostname)?location.href.split('#')[0]:PAGES;
+  var up=(document.querySelector('header p:nth-of-type(2)')||{}).textContent||'';
+  var m=up.match(/Last updated (\d{1,2}) (\w{3}) (\d{4})/),ver=m?m[1]+' '+m[2]+' '+m[3]:'';
+  var now=new Date(),acc=now.getDate()+' '+MON[now.getMonth()]+' '+now.getFullYear();
+  var longM={Jan:'January',Feb:'February',Mar:'March',Apr:'April',May:'May',Jun:'June',Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'};
+  var apa='Maharashtra $1 Trillion Tracker. ('+(m?m[3]+', '+longM[m[2]]+' '+m[1]:'n.d.')+'). The road to a $1 trillion Maharashtra [Data set]. Retrieved '+longM[MON[now.getMonth()]]+' '+now.getDate()+', '+now.getFullYear()+', from '+url;
+  var bib='@misc{mh_trillion_tracker_'+(m?m[3]:'nd')+',\n  title = {The road to a \\$1 trillion Maharashtra: Maharashtra \\$1 Trillion Tracker},\n  year = {'+(m?m[3]:'')+'},\n  howpublished = {\\url{'+url+'}},\n  note = {Version of '+ver+'; accessed '+acc+'}\n}';
+  if(el('cite-apa'))el('cite-apa').textContent=apa;
+  if(el('cite-bib'))el('cite-bib').textContent=bib;
+  [].forEach.call(document.querySelectorAll('[data-copy]'),function(b){b.addEventListener('click',function(){
+    var t=el(b.dataset.copy).textContent,lbl=b.textContent;
+    function ok(){b.textContent='Copied';setTimeout(function(){b.textContent=lbl},1500);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){sel(b.dataset.copy)});}else sel(b.dataset.copy);
+  });});
+  function sel(id){var r=document.createRange();r.selectNodeContents(el(id));var s=getSelection();s.removeAllRanges();s.addRange(r);}
+})();
+
 </script>
 </body>
 </html>
