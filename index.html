@@ -1009,8 +1009,8 @@ a{color:var(--accent)}
   var m=up.match(/Last updated (\d{1,2}) (\w{3}) (\d{4})/),ver=m?m[1]+' '+m[2]+' '+m[3]:'';
   var now=new Date(),acc=now.getDate()+' '+MON[now.getMonth()]+' '+now.getFullYear();
   var longM={Jan:'January',Feb:'February',Mar:'March',Apr:'April',May:'May',Jun:'June',Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'};
-  var apa='Maharashtra $1 Trillion Tracker. ('+(m?m[3]+', '+longM[m[2]]+' '+m[1]:'n.d.')+'). The road to a $1 trillion Maharashtra [Data set]. Retrieved '+longM[MON[now.getMonth()]]+' '+now.getDate()+', '+now.getFullYear()+', from '+url;
-  var bib='@misc{mh_trillion_tracker_'+(m?m[3]:'nd')+',\n  title = {The road to a \\$1 trillion Maharashtra: Maharashtra \\$1 Trillion Tracker},\n  year = {'+(m?m[3]:'')+'},\n  howpublished = {\\url{'+url+'}},\n  note = {Version of '+ver+'; accessed '+acc+'; licence CC BY 4.0}\n}';
+  var apa='Manurkar, S. ('+(m?m[3]+', '+longM[m[2]]+' '+m[1]:'n.d.')+'). The road to a $1 trillion Maharashtra: Maharashtra $1 Trillion Tracker [Data set]. Retrieved '+longM[MON[now.getMonth()]]+' '+now.getDate()+', '+now.getFullYear()+', from '+url;
+  var bib='@misc{manurkar_mh_trillion_'+(m?m[3]:'nd')+',\n  author = {Manurkar, Shardul},\n  title = {The road to a \\$1 trillion Maharashtra: Maharashtra \\$1 Trillion Tracker},\n  year = {'+(m?m[3]:'')+'},\n  howpublished = {\\url{'+url+'}},\n  note = {Version of '+ver+'; accessed '+acc+'; licence CC BY 4.0}\n}';
   if(el('cite-apa'))el('cite-apa').textContent=apa;
   if(el('cite-bib'))el('cite-bib').textContent=bib;
   [].forEach.call(document.querySelectorAll('[data-copy]'),function(b){b.addEventListener('click',function(){
