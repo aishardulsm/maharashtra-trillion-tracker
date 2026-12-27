@@ -749,6 +749,7 @@ a{color:var(--accent)}
     <pre id="cite-bib"></pre>
     <div class="dl"><button data-copy="cite-apa">Copy citation</button><button data-copy="cite-bib">Copy BibTeX</button></div>
     <p style="margin:10px 0 0;color:var(--muted)">Each change to this page is a dated commit in its <a href="https://github.com/aishardulsm/maharashtra-trillion-tracker/commits/main">GitHub history</a>, so a citation can point to the exact version used.</p>
+    <p style="margin:10px 0 0;color:var(--muted)"><b style="color:var(--ink)">Licence:</b> the data compiled on this page and its text are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, so anyone may reuse them with credit. Figures taken from other sources, such as the Economic Survey, the RBI, the World Bank and Track a Trillion, stay under those sources' own terms.</p>
   </div>
 
   <div class="rs">
@@ -781,6 +782,7 @@ a{color:var(--accent)}
     <li>The policy promise ledger is taken from the Track a Trillion site, which lists 70 tracked commitments, of which 68 are published. Progress marks are my own check of news reports and government notices on 26 Dec 2026. "No public update found" means I found no report either way, not that nothing has happened.</li>
     <li>The rupee target uses the RBI reference rate and the state's ₹51 lakh crore GSDP estimate for 2025-26.</li>
     <li>This is an independent tracker and is not an official Government of Maharashtra page.</li>
+    <li>Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> for the data compiled here and the page's text.</li>
   </ul>
 </section>
 
@@ -1008,7 +1010,7 @@ a{color:var(--accent)}
   var now=new Date(),acc=now.getDate()+' '+MON[now.getMonth()]+' '+now.getFullYear();
   var longM={Jan:'January',Feb:'February',Mar:'March',Apr:'April',May:'May',Jun:'June',Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'};
   var apa='Maharashtra $1 Trillion Tracker. ('+(m?m[3]+', '+longM[m[2]]+' '+m[1]:'n.d.')+'). The road to a $1 trillion Maharashtra [Data set]. Retrieved '+longM[MON[now.getMonth()]]+' '+now.getDate()+', '+now.getFullYear()+', from '+url;
-  var bib='@misc{mh_trillion_tracker_'+(m?m[3]:'nd')+',\n  title = {The road to a \\$1 trillion Maharashtra: Maharashtra \\$1 Trillion Tracker},\n  year = {'+(m?m[3]:'')+'},\n  howpublished = {\\url{'+url+'}},\n  note = {Version of '+ver+'; accessed '+acc+'}\n}';
+  var bib='@misc{mh_trillion_tracker_'+(m?m[3]:'nd')+',\n  title = {The road to a \\$1 trillion Maharashtra: Maharashtra \\$1 Trillion Tracker},\n  year = {'+(m?m[3]:'')+'},\n  howpublished = {\\url{'+url+'}},\n  note = {Version of '+ver+'; accessed '+acc+'; licence CC BY 4.0}\n}';
   if(el('cite-apa'))el('cite-apa').textContent=apa;
   if(el('cite-bib'))el('cite-bib').textContent=bib;
   [].forEach.call(document.querySelectorAll('[data-copy]'),function(b){b.addEventListener('click',function(){
