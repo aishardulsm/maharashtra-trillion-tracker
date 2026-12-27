@@ -13,6 +13,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple
 a{color:var(--accent)}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
 </style>
+<script>(function(){var P=['overview','timeline','commitments','claims','districts','projection','data'],S={'fx':'overview','target':'overview','flagship':'overview','tracker':'timeline','ledger':'commitments','claims':'claims','districts':'districts','projection':'projection','global':'projection','research':'data'},h=decodeURIComponent(location.hash.slice(1));document.documentElement.setAttribute('data-pg',P.indexOf(h)>=0?h:(S[h]||'overview'));})();</script>
+<style>html[data-pg="overview"] [data-page]:not([data-page="overview"]),html[data-pg="timeline"] [data-page]:not([data-page="timeline"]),html[data-pg="commitments"] [data-page]:not([data-page="commitments"]),html[data-pg="claims"] [data-page]:not([data-page="claims"]),html[data-pg="districts"] [data-page]:not([data-page="districts"]),html[data-pg="projection"] [data-page]:not([data-page="projection"]),html[data-pg="data"] [data-page]:not([data-page="data"]){display:none}
+@media print{html[data-pg] [data-page]{display:block!important}.pg-nav,#pg-next{display:none}}</style>
 </head>
 <body>
 <header>
@@ -20,7 +23,7 @@ a{color:var(--accent)}
     <p style="margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600">Government of Maharashtra · Economy tracker</p>
     <h1 style="margin:0 0 10px;font-size:clamp(26px,5vw,40px);line-height:1.15">The road to a $1 trillion Maharashtra</h1>
     <p style="margin:0 0 22px;color:var(--muted);max-width:680px">Every major announcement, policy, cabinet decision, investment pledge and project the state has tied to its $1 trillion goal, in one searchable timeline. Last updated 27 Dec 2026.</p>
-    <div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px">
+    <div data-page="overview" style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px">
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:8px">
         <strong style="font-size:15px">Progress toward $1 trillion</strong>
         <span style="color:var(--muted);font-size:13px">Official GSDP 2025-26 (advance estimate) at today's RBI rate</span>
@@ -42,14 +45,19 @@ a{color:var(--accent)}
   </div>
 </header>
 <style>
-.toc{max-width:980px;margin:0 auto;padding:14px 16px 0}
-.toc nav{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
-.toc a{text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:5px 11px;border-radius:99px}
-.toc a:hover{border-color:var(--accent);color:var(--accent)}
+.pg-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin-top:16px}
+.pg-nav nav{max-width:980px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pg-nav nav::-webkit-scrollbar{display:none}
+.pg-nav a{flex:none;white-space:nowrap;text-decoration:none;color:var(--ink);font-size:14px;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.pg-nav a:hover{border-color:var(--accent);color:var(--accent)}
+.pg-nav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pg-nav a[aria-current="page"]{color:#1d1b18}}
+:root[data-theme="dark"] .pg-nav a[aria-current="page"]{color:#1d1b18}
+#pg-next{max-width:980px;margin:0 auto;padding:22px 16px 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#pg-next a{text-decoration:none;font-weight:600;color:var(--accent);border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;font-size:14.5px}
+#pg-next a span{display:block;font-size:12px;font-weight:400;color:var(--muted)}
 </style>
-<div class="toc"><nav aria-label="Sections">
-  <a href="#fx">Moving target</a><a href="#projection">Projection</a><a href="#global">Global comparison</a><a href="#claims">Claims vs official</a><a href="#districts">Districts</a><a href="#target">Target dates</a><a href="#tracker">Tracker</a><a href="#ledger">Commitments ledger</a><a href="#research">Data, methods &amp; citation</a>
-</nav></div>
+<div class="pg-nav" id="pg-nav"><nav aria-label="Pages"><a href="#overview" data-pg="overview">Overview</a><a href="#timeline" data-pg="timeline">Timeline</a><a href="#commitments" data-pg="commitments">Commitments</a><a href="#claims" data-pg="claims">Claims vs official</a><a href="#districts" data-pg="districts">Districts</a><a href="#projection" data-pg="projection">Projection</a><a href="#data" data-pg="data">Data &amp; citation</a></nav></div>
 
 <style>
 .sec{max-width:980px;margin:0 auto;padding:28px 16px 0}
@@ -75,7 +83,7 @@ a{color:var(--accent)}
 .fx td:nth-child(n+2),.fx th:nth-child(n+2){text-align:right}
 .fx details summary{cursor:pointer;font-size:13.5px;color:var(--accent);margin-top:10px}
 </style>
-<section class="sec" id="fx">
+<section class="sec" id="fx" data-page="overview">
   <h2>The moving target: $1 trillion in rupees</h2>
   <p class="lede">The goal is in dollars but the economy is measured in rupees, so a weaker rupee raises the bar. Rates are the RBI reference rate.</p>
   <div class="fx">
@@ -147,7 +155,7 @@ a{color:var(--accent)}
 .pj th:first-child,.pj td:first-child{text-align:left}
 .pj details summary{cursor:pointer;font-size:13.5px;color:var(--accent);margin-top:10px}
 </style>
-<section class="sec" id="projection">
+<section class="sec" id="projection" data-page="projection">
   <h2>When does Maharashtra reach $1 trillion?</h2>
   <p class="lede">A projection from the official 2025-26 GSDP. It starts at today's RBI rate and the 2025-26 nominal growth rate. Move the sliders to test other paths.</p>
   <div class="pj">
@@ -206,7 +214,7 @@ a{color:var(--accent)}
 .gb .vl{fill:var(--muted);font-size:12px;font-family:inherit;font-variant-numeric:tabular-nums}
 .gb .gd{stroke:var(--line);stroke-width:1}
 </style>
-<section class="sec" id="global">
+<section class="sec" id="global" data-page="projection">
   <h2>How other economies crossed $1 trillion</h2>
   <p class="lede">The year each economy's GDP first passed $1 trillion in current US dollars, and how long that took from independence or the founding of the present state, where that comparison makes sense.</p>
   <div class="gl">
@@ -255,7 +263,7 @@ a{color:var(--accent)}
 .tw{overflow-x:auto}
 .callout{background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px}
 </style>
-<section class="sec" id="claims">
+<section class="sec" id="claims" data-page="claims">
   <h2>Claims vs official numbers</h2>
   <p class="lede">What the CM and the government have said about the economy, set against the state's own published GSDP figures.</p>
   <div class="callout">The CM put the economy at about $660 bn for 2025-26. The official estimate of ₹51.01 lakh crore matches that only at about ₹77 to the dollar, and every RBI rate on this page is above ₹91. At today's rate the official figure is about <b id="cv-usd">$549 bn</b>, so the gap is roughly <b id="cv-gap">$111 bn</b>.</div>
@@ -351,7 +359,7 @@ a{color:var(--accent)}
 .ds .num{text-align:right;font-variant-numeric:tabular-nums}
 .ds details summary{cursor:pointer;font-size:13.5px;color:var(--accent);margin-top:10px}
 </style>
-<section class="sec" id="districts">
+<section class="sec" id="districts" data-page="districts">
   <h2>Districts: where the economy is made</h2>
   <p class="lede">District GDP from the State Income chapter of each year's Economic Survey, at current prices. A $1 trillion state needs growth well beyond Mumbai, Thane and Pune.</p>
 
@@ -398,7 +406,7 @@ a{color:var(--accent)}
 .tt .when{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .tt p{margin:6px 0 0;font-size:14px}
 </style>
-<section class="sec" id="target">
+<section class="sec" id="target" data-page="overview">
   <h2>How the target date has moved</h2>
   <p class="lede">The goal has stayed at $1 trillion, but the year has slipped as plans were revised.</p>
   <div class="timeline-target">
@@ -443,7 +451,7 @@ a{color:var(--accent)}
 .sum .k{font-size:12px;color:var(--muted)}
 .sum .v{font-size:20px;font-weight:700}
 </style>
-<section class="sec" id="tracker">
+<section class="sec" id="tracker" data-page="timeline">
   <h2>Tracker: every step so far</h2>
   <p class="lede">22 entries from July 2023 to December 2026. Search or filter by type. Investment MoUs are pledges, not money already spent.</p>
   <div class="summary">
@@ -682,7 +690,7 @@ a{color:var(--accent)}
 .ev{grid-column:1 / -1;font-size:13px;margin-top:4px;padding:8px 10px;border-radius:8px;background:var(--gray-soft)}
 .ev a{font-size:12.5px}
 </style>
-<section class="sec" id="ledger">
+<section class="sec" id="ledger" data-page="commitments">
   <h2>Commitments ledger: <span id="lg-total">135</span> promises the state has made</h2>
   <p class="lede">Measurable commitments from five kinds of source: the IIS Policy 2025 (as compiled by the <a href="https://sites.google.com/flame.edu.in/trackatrillion/home">Track a Trillion</a> ledger), other state sector policies, cabinet decisions with an amount or deadline, investment MoU summits, and state budgets. Progress on every entry was checked as of 27 Dec 2026, government sources first (AIR, DGIPR, state GRs, MITRA, MIDC), then ministers' statements, then English and Marathi newspapers.</p>
   <div class="summary">
@@ -883,7 +891,7 @@ a{color:var(--accent)}
 .fl b{display:block;font-size:15px;margin-bottom:2px}
 .fl span{color:var(--muted)}
 </style>
-<section class="sec" id="flagship">
+<section class="sec" id="flagship" data-page="overview">
   <h2>Flagship projects the state counts on</h2>
   <p class="lede">Named by the CM at the CII summit in May 2026 as the backbone of the plan.</p>
   <div class="flag">
@@ -907,7 +915,7 @@ a{color:var(--accent)}
 .rs ul{margin:4px 0 0;padding-left:18px}.rs li{margin-bottom:4px}
 @media print{.toc,.controls,.lg-controls,.pj-ctl,.dl,.rs button,details summary{display:none}details{display:block}details>*{display:block}.sec,.notes{break-inside:avoid-page}body{background:#fff;color:#000}}
 </style>
-<section class="sec" id="research">
+<section class="sec" id="research" data-page="data">
   <h2>Data, methods and citation</h2>
   <p class="lede">For researchers, students and journalists who want to check, reuse or cite these figures.</p>
 
@@ -958,7 +966,7 @@ a{color:var(--accent)}
 .notes ul{margin:0;padding-left:18px}
 .notes li{margin-bottom:6px}
 </style>
-<section class="notes">
+<section class="notes" data-page="data">
   <h2>How to read this</h2>
   <ul>
     <li>MoU figures are pledges signed with companies. Only part of them usually turns into real investment, and the state's own estimate of that share is about 75%.</li>
@@ -970,6 +978,7 @@ a{color:var(--accent)}
     <li>Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> for the data compiled here and the page's text.</li>
   </ul>
 </section>
+<div id="pg-next"></div>
 
 <script>
 (function(){
@@ -1333,6 +1342,25 @@ a{color:var(--accent)}
     C.SRC.divisions=function(){var r=[['Division','Year','Source (Economic Survey of Maharashtra edition)','Nominal GDDP (Rs crore, current prices)','Per capita nominal NDDP (Rs)']];
       Object.keys(DD.div).forEach(function(k){Y.forEach(function(y,i){r.push([DIVN[k],y,DD.src[i],DD.div[k].n[i],DD.div[k].p[i]]);});});return r;};
   }
+})();
+</script>
+<script>
+(function(){
+  var PG=['overview','timeline','commitments','claims','districts','projection','data'],LB=['Overview','Timeline','Commitments','Claims vs official','Districts','Projection','Data &amp; citation'],S={'fx':'overview','target':'overview','flagship':'overview','tracker':'timeline','ledger':'commitments','claims':'claims','districts':'districts','projection':'projection','global':'projection','research':'data'},root=document.documentElement,nav=document.getElementById('pg-nav');
+  function pageOf(h){return PG.indexOf(h)>=0?h:(S[h]||null);}
+  function show(h,scroll){var p=pageOf(h)||'overview';root.setAttribute('data-pg',p);
+    [].forEach.call(nav.querySelectorAll('a'),function(a){if(a.dataset.pg===p){a.setAttribute('aria-current','page');if(a.scrollIntoView&&nav.firstElementChild.scrollWidth>nav.firstElementChild.clientWidth){var n=nav.firstElementChild;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2;}}else a.removeAttribute('aria-current');});
+    var i=PG.indexOf(p),nx=document.getElementById('pg-next'),s='';
+    s+=i>0?'<a href="#'+PG[i-1]+'"><span>Previous</span>\u2190 '+LB[i-1]+'</a>':'<i></i>';
+    if(i<PG.length-1)s+='<a href="#'+PG[i+1]+'" style="text-align:right"><span>Next</span>'+LB[i+1]+' \u2192</a>';
+    nx.innerHTML=s;
+    document.title=(p==='overview'?'':LB[i].replace('&amp;','&')+' \u00b7 ')+'Maharashtra $1 Trillion Tracker';
+    if(scroll){var el=PG.indexOf(h)<0&&document.getElementById(h);
+      if(el&&el.scrollIntoView)el.scrollIntoView();
+      else{var top=nav.getBoundingClientRect().top+window.pageYOffset;if(window.pageYOffset>top||p!=='overview')window.scrollTo(0,p==='overview'?0:top);}}
+  }
+  window.addEventListener('hashchange',function(){show(decodeURIComponent(location.hash.slice(1)),true);});
+  show(decodeURIComponent(location.hash.slice(1)),false);
 })();
 </script>
 </body>
